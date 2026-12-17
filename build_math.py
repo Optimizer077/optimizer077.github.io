@@ -39,7 +39,7 @@ SYMBOLS = {  # command -> operator character
     'longrightarrow': '⟶', 'pm': '±', 'leq': '≤', 'le': '≤', 'geq': '≥', 'ge': '≥', 'neq': '≠', 'in': '∈',
     'subset': '⊂', 'subseteq': '⊆', 'ldots': '…', 'circ': '∘', 'odot': '⊙',
 }
-IDENT_SYMBOLS = {'partial': '∂', 'nabla': '∇', 'infty': '∞', 'ell': 'ℓ'}  # upright identifiers
+IDENT_SYMBOLS = {'partial': '∂', 'nabla': '∇', 'infty': '∞', 'ell': 'ℓ', 'top': '⊤'}  # upright identifiers
 BIG_OPS = {'sum': '∑', 'int': '∫', 'prod': '∏'}
 FUNCS = {'sin', 'cos', 'tan', 'exp', 'log', 'ln', 'min', 'max', 'det', 'lim'}
 UNDER_FUNCS = {'min', 'max', 'lim'}                  # limits sit underneath
@@ -399,6 +399,24 @@ PROCESSES = [
 # Publication equations: (label, [TeX parts], spoken form for screen readers). Parts are separate <math> elements
 # so a long equation can wrap onto a second line on a phone instead of overflowing.
 PUBLICATIONS = {
+    # SPAN-INR (ICLR 2027): quoted from the paper (Sec. 3.1, Eqs. 1-2; Sec. 3.2, Proposition 1 / Eq. 5 and Eq. 6).
+    'spaninr': [
+        ('Coordinate controller (Eq. 1)',
+         [r'\left(g_k(x),\,s_k(x)\right)=M_k(x)'],
+         'Coordinate controller: the controller M k of stage k reads the coordinate x and predicts a gain g k of x and a shift s k of x for every channel.'),
+        ('Stage update (Eq. 2)',
+         [r'q_k(x)=W\,\sin\left(\omega_0\,u_{k-1}(x)\right)',
+          r'u_k(x)=g_k(x)\odot q_k(x)+s_k(x)'],
+         'Stage update: the mixed features q k are the shared matrix W times the sine of omega zero times the previous state; the new state u k is the gain times q k, element by element, plus the shift.'),
+        ('Harmonic coefficients (Proposition 1)',
+         [r'\sin\left(\omega_0\,u_{k,j}(x)\right)=\sum_{\kappa\in\mathbb{Z}^{C}}A_\kappa(x)\,\sin\left(\kappa^{\top}\phi(x)+b(x)\right)',
+          r'A_\kappa(x)=\prod_{m=1}^{C}J_{\kappa_m}\left(d_m(x)\right)',
+          r'd_m(x)=\omega_0\,g_{k,j}(x)\,W_{jm},\quad b(x)=\omega_0\,s_{k,j}(x)'],
+         'Proposition 1: the controlled sine of stage k, channel j, is a sum over integer harmonic orders kappa of coefficients A kappa of x times the sine of kappa transpose phi of x plus b of x. Each coefficient is a product of Bessel functions J kappa m of d m of x, where d m is omega zero times the gain times the mixing weight W j m, and b is omega zero times the shift.'),
+        ('Harmonic-order moment (Eq. 6)',
+         [r'r_{k,j}(x)=\sum_{\kappa}\lVert\kappa\rVert_2^{2}A_\kappa(x)^{2}=\frac{\omega_0^{2}}{2}\,g_{k,j}(x)^{2}\,\lVert W_{j,:}\rVert_2^{2}'],
+         'Harmonic-order moment: the mean squared harmonic order r k j of x equals omega zero squared over two, times the gain squared, times the squared norm of row j of W. The gain sets how high the harmonic orders go; the shift does not change it.'),
+    ],
     # I-INR: training objective and inference step, quoted from arXiv:2504.17364 (Sec. 4 and Algorithm 2).
     'iinr': [
         ('Training',
@@ -436,6 +454,13 @@ PUBLICATIONS = {
 
 # BibTeX, shown in each citation's "Cite" panel. Metadata checked against Crossref (AAAI, Elsevier) and the site's own entries.
 BIBTEX = {
+    'spaninr': r'''@inproceedings{haider2027spaninr,
+  title     = {{SPAN-INR}: Spatial Assignment Networks for Deep Sinusoidal Implicit Representations},
+  author    = {Haider, Ali and Lee, Euijune and Ur Rehman, Muhammad Mutti and Cheema, Muhammad Asaad and Bae, Sung-Ho and Lee, Jaehyup and Qin, Caiyan and Zhang, Chaoning and Lee, Sungyoung},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=jfPJxu6soa}
+}''',
     'iinr': r'''@inproceedings{haider2026iinr,
   title     = {{I-INR}: Iterative Implicit Neural Representations},
   author    = {Haider, Ali and Ali, Muhammad Salman and Qamar, Maryam and Khalil, Tahir and Kim, Soo Ye and Oh, Jihyong and Tartaglione, Enzo and Bae, Sung-Ho},

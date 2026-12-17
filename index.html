@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <title>Ali Haider — AI Researcher</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Ali Haider — Ph.D. researcher in AI at Kyung Hee University (MLVC Lab). Vision-language navigation for drones, diffusion models for images and language, implicit neural representations. AAAI 2024, AAAI 2026." />
+  <meta name="description" content="Ali Haider — Ph.D. researcher in AI at Kyung Hee University (MLVC Lab). Vision-language navigation for drones, diffusion models for images and language, implicit neural representations. AAAI 2024, AAAI 2026, ICLR 2027." />
   <link rel="canonical" href="https://optimizer077.github.io/" />
   <meta name="theme-color" content="#f2ece0" />
   <meta name="color-scheme" content="light" />
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Ali Haider" />
   <meta property="og:title" content="Ali Haider — AI Researcher" />
-  <meta property="og:description" content="Ali Haider — Ph.D. researcher in AI at Kyung Hee University (MLVC Lab). Vision-language navigation for drones, diffusion models for images and language, implicit neural representations. AAAI 2024, AAAI 2026." />
+  <meta property="og:description" content="Ali Haider — Ph.D. researcher in AI at Kyung Hee University (MLVC Lab). Vision-language navigation for drones, diffusion models for images and language, implicit neural representations. AAAI 2024, AAAI 2026, ICLR 2027." />
   <meta property="og:url" content="https://optimizer077.github.io/" />
   <meta property="og:image" content="https://optimizer077.github.io/assets/meta/og-card.png" />
   <meta property="og:image:width" content="1200" />
@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=a77a57b9" />
+  <link rel="stylesheet" href="style.css?v=f88c3155" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -151,6 +151,14 @@
         </div>
         <div class="block-body">
           <ol class="news-list is-collapsed" id="news-list">
+            <li class="news-item is-new reveal">
+              <time class="news-date" datetime="2026-12">Dec 2026</time>
+              <p class="news-text"><span class="news-tag">paper</span>
+                First-author paper <a href="https://openreview.net/forum?id=jfPJxu6soa" target="_blank" rel="noopener noreferrer"><strong>SPAN-INR</strong></a> accepted at <a href="https://iclr.cc/Conferences/2027" target="_blank" rel="noopener noreferrer">ICLR 2027</a>.
+                Its stages share one mixing matrix, and a small controller per stage sets how strongly each harmonic appears at each
+                location: 38.90 dB on Kodak image fitting with about 126K parameters. Congratulations to the co-authors.<span class="new-flag">NEW</span>
+              </p>
+            </li>
             <li class="news-item is-new reveal">
               <time class="news-date" datetime="2026-11">Nov 2026</time>
               <p class="news-text"><span class="news-tag t-release">release</span>
@@ -657,6 +665,62 @@
           <p class="block-sub">Full list on <a href="https://scholar.google.com/citations?user=-ADiGUAAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>.</p>
         </div>
         <ul class="block-body pub-list">
+
+          <li class="pub-card reveal">
+            <figure class="pub-fig">
+              <button class="pub-thumb" type="button" data-full="assets/Pub/large/SPAN-INR.webp" aria-label="Enlarge the SPAN-INR image comparison">
+                <img src="assets/Pub/thumbs/SPAN-INR.webp" alt="" loading="lazy" data-pixel data-reveal="pixel" />
+              </button>
+              <figcaption>Image fitting on Kodak 20, zoomed into the engine cowling (paper Fig. 3): SPAN-INR keeps the panel seams, at 41.96 dB against SASNet 39.96, FLAIR 31.61 and SIREN 30.97.</figcaption>
+            </figure>
+            <div class="pub-body">
+              <p class="pub-venue-tag"><span class="chip"><a href="https://iclr.cc/Conferences/2027" target="_blank" rel="noopener noreferrer">ICLR 2027</a></span> First author</p>
+              <h3 class="pub-title">
+                <a href="https://openreview.net/forum?id=jfPJxu6soa" target="_blank" rel="noopener noreferrer">SPAN-INR: Spatial Assignment Networks for Deep Sinusoidal Implicit Representations</a>
+              </h3>
+              <p class="pub-authors"><span class="me">Ali Haider</span>, Euijune Lee, Muhammad Mutti Ur Rehman, Muhammad Asaad Cheema, Sung-Ho Bae, Jaehyup Lee, Caiyan Qin, Chaoning Zhang, Sungyoung Lee</p>
+              <p class="pub-venue">International Conference on Learning Representations (ICLR), 2027</p>
+              <p class="pub-note">In collaboration with Kyungpook National University, Harbin Institute of Technology, UESTC and Mowi</p>
+              <p class="pub-summary"><strong>Reach versus assignment.</strong> Which channels a sine layer can combine (reach) turns out
+                to be cheap; what it produces where (assignment) is what has to be learned. One mixing matrix shared by all stages and
+                frozen at its random initialization loses only 0.14&nbsp;dB against a learned one, restricting it to its diagonal loses
+                5.81&nbsp;dB, and an independent matrix per stage loses 3.48&nbsp;dB at the same budget. SPAN-INR therefore spends its
+                parameters on a controller per stage that sets a gain and a shift for every channel at every location.</p>
+              <!--math:spaninr-->
+              <p class="pub-eq"><span class="eq-label">Coordinate controller (Eq. 1)</span><span class="eq-row" role="img" aria-label="Coordinate controller: the controller M k of stage k reads the coordinate x and predicts a gain g k of x and a shift s k of x for every channel."><span class="eq-part" tabindex="-1"><math display="inline"><mrow><mrow><mo form="prefix" stretchy="false" lspace="0" rspace="0">(</mo><msub><mi>g</mi><mi>k</mi></msub><mo form="prefix" stretchy="false" lspace="0" rspace="0">(</mo><mi>x</mi><mo form="postfix" stretchy="false" lspace="0" rspace="0">)</mo><mo>,</mo><mspace width="0.1667em"></mspace><msub><mi>s</mi><mi>k</mi></msub><mo form="prefix" stretchy="false" lspace="0" rspace="0">(</mo><mi>x</mi><mo form="postfix" stretchy="false" lspace="0" rspace="0">)</mo><mo form="postfix" stretchy="false" lspace="0" rspace="0">)</mo></mrow><mo>=</mo><msub><mi>M</mi><mi>k</mi></msub><mo form="prefix" stretchy="false" lspace="0" rspace="0">(</mo><mi>x</mi><mo form="postfix" stretchy="false" lspace="0" rspace="0">)</mo></mrow></math></span></span></p>
+              <p class="pub-eq"><span class="eq-label">Stage update (Eq. 2)</span><span class="eq-row" role="img" aria-label="Stage update: the mixed features q k are the shared matrix W times the sine of omega zero times the previous state; the new state u k is the gain times q k, element by element, plus the shift."><span class="eq-part" tabindex="-1"><math display="inline"><mrow><msub><mi>q</mi><mi>k</mi></msub><mo form="prefix" stretchy="false" lspace="0" rspace="0">(</mo><mi>x</mi><mo form="postfix" stretchy="false" lspace="0" rspace="0">)</mo><mo>=</mo><mi>W</mi><mspace width="0.1667em"></mspace><mi>sin</mi><mo>&#x2061;</mo><mrow><mo form="prefix" stretchy="false" lspace="0" rspace="0">(</mo><msub><mi>ω</mi><mn>0</mn></msub><mspace width="0.1667em"></mspace><msub><mi>u</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo form="prefix" stretchy="false" lspace="0" rspace="0">(</mo><mi>x</mi><mo form="postfix" stretchy="false" lspace="0" rspace="0">)</mo><mo form="postfix" stretchy="false" lspace="0" rspace="0">)</mo></mrow></mrow></math></span><span class="eq-part" tabindex="-1"><math display="inline"><mrow><msub><mi>u</mi><mi>k</mi></msub><mo form="prefix" stretchy="false" lspace="0" rspace="0">(</mo><mi>x</mi><mo form="postfix" stretchy="false" lspace="0" rspace="0">)</mo><mo>=</mo><msub><mi>g</mi><mi>k</mi></msub><mo form="prefix" stretchy="false" lspace="0" rspace="0">(</mo><mi>x</mi><mo form="postfix" stretchy="false" lspace="0" rspace="0">)</mo><mo>⊙</mo><msub><mi>q</mi><mi>k</mi></msub><mo form="prefix" stretchy="false" lspace="0" rspace="0">(</mo><mi>x</mi><mo form="postfix" stretchy="false" lspace="0" rspace="0">)</mo><mo>+</mo><msub><mi>s</mi><mi>k</mi></msub><mo form="prefix" stretchy="false" lspace="0" rspace="0">(</mo><mi>x</mi><mo form="postfix" stretchy="false" lspace="0" rspace="0">)</mo></mrow></math></span></span></p>
+              <p class="pub-eq"><span class="eq-label">Harmonic coefficients (Proposition 1)</span><span class="eq-row" role="img" aria-label="Proposition 1: the controlled sine of stage k, channel j, is a sum over integer harmonic orders kappa of coefficients A kappa of x times the sine of kappa transpose phi of x plus b of x. Each coefficient is a product of Bessel functions J kappa m of d m of x, where d m is omega zero times the gain times the mixing weight W j m, and b is omega zero times the shift."><span class="eq-part" tabindex="-1"><math display="inline"><mrow><mi>sin</mi><mo>&#x2061;</mo><mrow><mo form="prefix" stretchy="false" lspace="0" rspace="0">(</mo><msub><mi>ω</mi><mn>0</mn></msub><mspace width="0.1667em"></mspace><msub><mi>u</mi><mrow><mi>k</mi><mo>,</mo><mi>j</mi></mrow></msub><mo form="prefix" stretchy="false" lspace="0" rspace="0">(</mo><mi>x</mi><mo form="postfix" stretchy="false" lspace="0" rspace="0">)</mo><mo form="postfix" stretchy="false" lspace="0" rspace="0">)</mo></mrow><mo>=</mo><msub><mo>∑</mo><mrow><mi>κ</mi><mo>∈</mo><msup><mi>ℤ</mi><mi>C</mi></msup></mrow></msub><mspace width="0.1667em"></mspace><msub><mi>A</mi><mi>κ</mi></msub><mo form="prefix" stretchy="false" lspace="0" rspace="0">(</mo><mi>x</mi><mo form="postfix" stretchy="false" lspace="0" rspace="0">)</mo><mspace width="0.1667em"></mspace><mi>sin</mi><mo>&#x2061;</mo><mrow><mo form="prefix" stretchy="false" lspace="0" rspace="0">(</mo><msup><mi>κ</mi><mi mathvariant="normal">⊤</mi></msup><mi>φ</mi><mo form="prefix" stretchy="false" lspace="0" rspace="0">(</mo><mi>x</mi><mo form="postfix" stretchy="false" lspace="0" rspace="0">)</mo><mo>+</mo><mi>b</mi><mo form="prefix" stretchy="false" lspace="0" rspace="0">(</mo><mi>x</mi><mo form="postfix" stretchy="false" lspace="0" rspace="0">)</mo><mo form="postfix" stretchy="false" lspace="0" rspace="0">)</mo></mrow></mrow></math></span><span class="eq-part" tabindex="-1"><math display="inline"><mrow><msub><mi>A</mi><mi>κ</mi></msub><mo form="prefix" stretchy="false" lspace="0" rspace="0">(</mo><mi>x</mi><mo form="postfix" stretchy="false" lspace="0" rspace="0">)</mo><mo>=</mo><msubsup><mo>∏</mo><mrow><mi>m</mi><mo>=</mo><mn>1</mn></mrow><mi>C</mi></msubsup><mspace width="0.1667em"></mspace><msub><mi>J</mi><msub><mi>κ</mi><mi>m</mi></msub></msub><mrow><mo form="prefix" stretchy="false" lspace="0" rspace="0">(</mo><msub><mi>d</mi><mi>m</mi></msub><mo form="prefix" stretchy="false" lspace="0" rspace="0">(</mo><mi>x</mi><mo form="postfix" stretchy="false" lspace="0" rspace="0">)</mo><mo form="postfix" stretchy="false" lspace="0" rspace="0">)</mo></mrow></mrow></math></span><span class="eq-part" tabindex="-1"><math display="inline"><mrow><msub><mi>d</mi><mi>m</mi></msub><mo form="prefix" stretchy="false" lspace="0" rspace="0">(</mo><mi>x</mi><mo form="postfix" stretchy="false" lspace="0" rspace="0">)</mo><mo>=</mo><msub><mi>ω</mi><mn>0</mn></msub><mspace width="0.1667em"></mspace><msub><mi>g</mi><mrow><mi>k</mi><mo>,</mo><mi>j</mi></mrow></msub><mo form="prefix" stretchy="false" lspace="0" rspace="0">(</mo><mi>x</mi><mo form="postfix" stretchy="false" lspace="0" rspace="0">)</mo><mspace width="0.1667em"></mspace><msub><mi>W</mi><mrow><mi>j</mi><mi>m</mi></mrow></msub><mo>,</mo><mspace width="1em"></mspace><mi>b</mi><mo form="prefix" stretchy="false" lspace="0" rspace="0">(</mo><mi>x</mi><mo form="postfix" stretchy="false" lspace="0" rspace="0">)</mo><mo>=</mo><msub><mi>ω</mi><mn>0</mn></msub><mspace width="0.1667em"></mspace><msub><mi>s</mi><mrow><mi>k</mi><mo>,</mo><mi>j</mi></mrow></msub><mo form="prefix" stretchy="false" lspace="0" rspace="0">(</mo><mi>x</mi><mo form="postfix" stretchy="false" lspace="0" rspace="0">)</mo></mrow></math></span></span></p>
+              <p class="pub-eq"><span class="eq-label">Harmonic-order moment (Eq. 6)</span><span class="eq-row" role="img" aria-label="Harmonic-order moment: the mean squared harmonic order r k j of x equals omega zero squared over two, times the gain squared, times the squared norm of row j of W. The gain sets how high the harmonic orders go; the shift does not change it."><span class="eq-part" tabindex="-1"><math display="inline"><mrow><msub><mi>r</mi><mrow><mi>k</mi><mo>,</mo><mi>j</mi></mrow></msub><mo form="prefix" stretchy="false" lspace="0" rspace="0">(</mo><mi>x</mi><mo form="postfix" stretchy="false" lspace="0" rspace="0">)</mo><mo>=</mo><msub><mo>∑</mo><mi>κ</mi></msub><msubsup><mrow><mo form="prefix" stretchy="true" symmetric="true" lspace="0" rspace="0">‖</mo><mi>κ</mi><mo form="postfix" stretchy="true" symmetric="true" lspace="0" rspace="0">‖</mo></mrow><mn>2</mn><mn>2</mn></msubsup><msub><mi>A</mi><mi>κ</mi></msub><mo form="prefix" stretchy="false" lspace="0" rspace="0">(</mo><mi>x</mi><msup><mo form="postfix" stretchy="false" lspace="0" rspace="0">)</mo><mn>2</mn></msup><mo>=</mo><mfrac><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup><mn>2</mn></mfrac><mspace width="0.1667em"></mspace><msub><mi>g</mi><mrow><mi>k</mi><mo>,</mo><mi>j</mi></mrow></msub><mo form="prefix" stretchy="false" lspace="0" rspace="0">(</mo><mi>x</mi><msup><mo form="postfix" stretchy="false" lspace="0" rspace="0">)</mo><mn>2</mn></msup><mspace width="0.1667em"></mspace><msubsup><mrow><mo form="prefix" stretchy="true" symmetric="true" lspace="0" rspace="0">‖</mo><msub><mi>W</mi><mrow><mi>j</mi><mo>,</mo><mo>:</mo></mrow></msub><mo form="postfix" stretchy="true" symmetric="true" lspace="0" rspace="0">‖</mo></mrow><mn>2</mn><mn>2</mn></msubsup></mrow></math></span></span></p>
+              <!--/math:spaninr-->
+              <div class="pub-results">
+                <p class="pub-sub">Architecture and performance</p>
+                <figure class="pub-fig">
+                  <button class="pub-thumb" type="button" data-full="assets/Pub/large/SPAN-INR-arch.webp" aria-label="Enlarge the SPAN-INR architecture and performance figure">
+                    <img src="assets/Pub/thumbs/SPAN-INR-arch.webp" alt="" width="1280" height="960" loading="lazy" />
+                  </button>
+                  <figcaption>(a) Every stage mixes channels with the same matrix <i>W</i>; the controller <i>M<sub>k</sub></i> reads the coordinate <i>x</i> and sets a gain <i>g</i> and a shift <i>s</i> for every channel. (b) Kodak image fitting at about 126K parameters (paper Table 1): SPAN-INR 38.90&nbsp;dB, SASNet 36.95, FINER 32.52, FLAIR 31.25, SIREN 29.47.</figcaption>
+                </figure>
+              </div>
+              <div class="pub-links">
+                <a href="https://openreview.net/forum?id=jfPJxu6soa" target="_blank" rel="noopener noreferrer">OpenReview</a>
+              </div>
+              <!--cite:spaninr-->
+              <details class="pub-cite">
+              <summary>Cite</summary>
+              <div class="cite-body">
+              <pre class="bibtex" tabindex="0"><code>@inproceedings{haider2027spaninr,
+  title     = {{SPAN-INR}: Spatial Assignment Networks for Deep Sinusoidal Implicit Representations},
+  author    = {Haider, Ali and Lee, Euijune and Ur Rehman, Muhammad Mutti and Cheema, Muhammad Asaad and Bae, Sung-Ho and Lee, Jaehyup and Qin, Caiyan and Zhang, Chaoning and Lee, Sungyoung},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=jfPJxu6soa}
+}</code></pre>
+              <button class="cite-copy" type="button">Copy BibTeX</button>
+              </div>
+              </details>
+              <!--/cite:spaninr-->
+            </div>
+          </li>
 
           <li class="pub-card reveal">
             <figure class="pub-fig">

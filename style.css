@@ -2892,3 +2892,13 @@ html.reduce-motion .ai-fab { transition: none; }
 .at-facts ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .1rem 1.6rem; }
 .at-facts li { display: flex; align-items: baseline; gap: .6rem; padding: .35rem 0; border-top: 1px dotted var(--clr-border); font-size: .88rem; line-height: 1.4; }
 .at-facts b { flex: 0 0 3.7rem; font-family: var(--font-display); font-size: 1.35rem; font-weight: 400; line-height: 1; color: var(--clr-accent); font-variant-numeric: tabular-nums; }
+
+/* SPAN-INR card: summary paragraph and the architecture/performance figure under the equations */
+.pub-summary { margin: .55rem 0 .3rem; font-size: .95rem; line-height: 1.55; max-width: 68ch; }
+.pub-results { max-width: 44rem; margin: .4rem 0 .2rem; }
+.pub-sub { margin: 1rem 0 .4rem; font-size: .82rem; font-style: italic; color: var(--clr-muted); }
+.pub-results .pub-fig { margin: 0 0 .8rem; }
+.pub-results .pub-thumb { aspect-ratio: auto; max-width: none; }
+.pub-results .pub-thumb img { height: auto; }
+.lightbox img { max-width: min(1060px, calc(92vw - 2.5rem)); }   /* a wide figure uses the full frame instead of the caption's width */
+.lightbox figure { width: max-content; }   /* the frame follows the image, up to its max-width */
