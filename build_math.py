@@ -456,7 +456,7 @@ PUBLICATIONS = {
 BIBTEX = {
     'spaninr': r'''@inproceedings{haider2027spaninr,
   title     = {{SPAN-INR}: Spatial Assignment Networks for Deep Sinusoidal Implicit Representations},
-  author    = {Haider, Ali and Lee, Euijune and Ur Rehman, Muhammad Mutti and Cheema, Muhammad Asaad and Bae, Sung-Ho and Lee, Jaehyup and Qin, Caiyan and Zhang, Chaoning and Lee, Sungyoung},
+  author    = {Haider, Ali and Lee, Euijune and Ur Rehman, Muhammad Mutti and Cheema, Muhammad Asaad and Lee, Jaehyup and Qin, Caiyan and Zhang, Chaoning and Lee, Sungyoung and Bae, Sung-Ho},
   booktitle = {International Conference on Learning Representations},
   year      = {2027},
   url       = {https://openreview.net/forum?id=jfPJxu6soa}
