@@ -244,7 +244,8 @@
   // Scroll to a passage of this page and mark it; the mark fades once the scroll has arrived.
   function showOnPage(target) {
     if (!target.getClientRects().length) {                            // collapsed (the bio's second paragraph on a phone): open it first
-      var more = target.id ? document.querySelector('[aria-controls="' + target.id + '"]') : null;
+      var fold = target.closest('.is-collapsed') || target;            // a folded list (news, side projects) opens too
+      var more = fold.id ? document.querySelector('[aria-controls="' + fold.id + '"]') : null;
       if (more && more.getAttribute('aria-expanded') === 'false') more.click();
       if (!target.getClientRects().length) target = target.closest('section[id]') || target;
     }
@@ -252,7 +253,7 @@
     if (pr && box.right > pr.left && box.left < pr.right) hide(false);   // the panel would cover it; the side tab brings the panel back
     var tall = box.height > window.innerHeight * 0.6;                 // a tall card starts under the header, a short one is centred
     target.classList.add('is-found');                                 // first: its scroll-margin keeps it clear of the sticky header
-    target.scrollIntoView({ behavior: document.documentElement.classList.contains('reduce-motion') ? 'auto' : 'smooth', block: tall ? 'start' : 'center' });
+    target.scrollIntoView({ behavior: 'auto', block: tall ? 'start' : 'center' });
     setTimeout(function () { target.classList.add('is-fading'); }, 3000);
     setTimeout(function () { target.classList.remove('is-found', 'is-fading'); }, 3700);
   }

@@ -1,41 +1,7 @@
-/* Shared site behaviour: mobile nav, theme toggle, scroll reveal,
-   news "show all", live GitHub stars, BibTeX copy, and pixel-reveal thumbnails. */
+/* Shared site behaviour: mobile nav,
+   news "show all", live GitHub stars, figure lightbox and BibTeX copy. Nothing here animates. */
 (function () {
   'use strict';
-
-  var root = document.documentElement;
-  var reduceMotion = document.documentElement.classList.contains('reduce-motion');
-
-  /* ---------- Motion: footer switch + notice when the OS asks for reduced motion ---------- */
-  var setMotion = function (value) {
-    try { localStorage.setItem('motion', value); } catch (e) {}
-    window.location.reload();                     // every animation decides at start-up
-  };
-  var footer = document.querySelector('.site-footer p');
-  if (footer) {
-    var mt = document.createElement('button');
-    mt.type = 'button';
-    mt.className = 'motion-toggle';
-    mt.textContent = reduceMotion ? '▶ play animations' : '⏸ pause animations';
-    mt.addEventListener('click', function () { setMotion(reduceMotion ? 'on' : 'off'); });
-    footer.appendChild(mt);
-  }
-  var noticeSeen = false;
-  // only when the visitor has not chosen yet (an explicit pause is not 'the system')
-  try { noticeSeen = localStorage.getItem('motion-notice') === 'seen' || localStorage.getItem('motion') !== null; } catch (e) {}
-  if (reduceMotion && root.classList.contains('sys-reduce') && !noticeSeen) {
-    var nb = document.createElement('div');
-    nb.className = 'motion-notice';
-    nb.setAttribute('role', 'status');
-    nb.innerHTML = '<span>Animations are paused by your system’s reduced-motion setting.</span>' +
-      '<button type="button" class="play">▶ Play</button><button type="button" class="dismiss" aria-label="Keep them paused">Keep paused</button>';
-    nb.querySelector('.play').addEventListener('click', function () { setMotion('on'); });
-    nb.querySelector('.dismiss').addEventListener('click', function () {
-      try { localStorage.setItem('motion-notice', 'seen'); } catch (e) {}
-      nb.remove();
-    });
-    document.body.appendChild(nb);
-  }
 
   /* ---------- Mobile nav ---------- */
   var navBtn = document.getElementById('nav-toggle');
@@ -112,7 +78,7 @@
         a.classList.add('is-active');
         current = a;
         // keep the active tab in view without moving the page
-        tabs.scrollTo({ left: a.offsetLeft - tabs.clientWidth / 2 + a.clientWidth / 2, behavior: 'smooth' });
+        tabs.scrollTo({ left: a.offsetLeft - tabs.clientWidth / 2 + a.clientWidth / 2 });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     Object.keys(links).forEach(function (id) {
@@ -161,58 +127,20 @@
     });
   }
 
-  /* ---------- Pause CSS animations in sections that are off screen ---------- */
-  if ('IntersectionObserver' in window) {
-    var pauseObs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        entry.target.classList.toggle('is-offscreen', !entry.isIntersecting);
-      });
-    }, { rootMargin: '100px 0px' });
-    document.querySelectorAll('.hero, .marquee, .block, .rl-hero').forEach(function (el) { pauseObs.observe(el); });
-  }
-
-  /* ---------- Scroll reveal (staggered among siblings) ---------- */
-  var reveals = document.querySelectorAll('.reveal');
-  var showAll = function () { reveals.forEach(function (el) { el.classList.add('is-in'); }); };
-
-  if (reduceMotion || !('IntersectionObserver' in window)) {
-    showAll();
-  } else {
-    reveals.forEach(function (el) {
-      var siblings = Array.prototype.filter.call(el.parentElement.children, function (c) {
-        return c.classList.contains('reveal');
-      });
-      var idx = siblings.indexOf(el);
-      el.style.transitionDelay = Math.min(idx, 6) * 70 + 'ms';
+  /* ---------- News and side projects: show all ---------- */
+  var foldList = function (listId, buttonId, noun) {
+    var list = document.getElementById(listId), more = document.getElementById(buttonId);
+    if (!list || !more) return;
+    var label = 'Show all ' + list.children.length + ' ' + noun + ' ↓';
+    more.textContent = label;
+    more.addEventListener('click', function () {
+      var collapsed = list.classList.toggle('is-collapsed');
+      more.setAttribute('aria-expanded', String(!collapsed));
+      more.textContent = collapsed ? label : 'Show fewer ↑';
     });
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-in');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    reveals.forEach(function (el) { io.observe(el); });
-    // Safety net: never leave content invisible.
-    window.setTimeout(showAll, 4000);
-  }
-
-  /* ---------- News: show all ---------- */
-  var newsList = document.getElementById('news-list');
-  var newsMore = document.getElementById('news-more');
-  if (newsList && newsMore) {
-    var total = newsList.children.length;
-    newsMore.textContent = 'Show all ' + total + ' updates ↓';
-    newsMore.addEventListener('click', function () {
-      var collapsed = newsList.classList.toggle('is-collapsed');
-      newsMore.setAttribute('aria-expanded', String(!collapsed));
-      newsMore.textContent = collapsed ? 'Show all ' + total + ' updates ↓' : 'Show fewer ↑';
-      if (!collapsed) {
-        newsList.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-in'); });
-      }
-    });
-  }
+  };
+  foldList('news-list', 'news-more', 'updates');
+  foldList('repo-list', 'repo-more', 'side projects');
 
   /* ---------- Live GitHub star counts (progressive enhancement) ---------- */
   // The API response is ~190 KB, so fetch it only when the section is close
@@ -274,7 +202,8 @@
     var lbImg = lb.querySelector('img'), lbCap = lb.querySelector('figcaption'), lastFocus = null;
     var closeLb = function () {
       lb.classList.remove('is-open');
-      window.setTimeout(function () { lb.hidden = true; lbImg.removeAttribute('src'); }, reduceMotion ? 0 : 220);
+      lb.hidden = true;
+      lbImg.removeAttribute('src');
       if (lastFocus) lastFocus.focus();
     };
     figButtons.forEach(function (btn) {
@@ -285,42 +214,12 @@
         lbImg.src = btn.getAttribute('data-full');
         lbCap.textContent = cap ? cap.textContent : '';
         lb.hidden = false;
-        void lb.offsetWidth;                      // let the open transition run
         lb.classList.add('is-open');
         lb.querySelector('.lightbox-close').focus();
       });
     });
     lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('lightbox-close')) closeLb(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) closeLb(); });
-  }
-
-  /* ---------- Section headings: an ink underline draws itself when the heading arrives ---------- */
-  var heads = document.querySelectorAll('.block-head');
-  if (reduceMotion || !('IntersectionObserver' in window)) {
-    heads.forEach(function (h) { h.classList.add('is-drawn'); });
-  } else {
-    var headObs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) { entry.target.classList.add('is-drawn'); headObs.unobserve(entry.target); }
-      });
-    }, { rootMargin: '0px 0px -20% 0px' });
-    heads.forEach(function (h) { headObs.observe(h); });
-  }
-
-  /* ---------- News timeline: the line is drawn down as you read ---------- */
-  var timeline = document.getElementById('news-list');
-  if (timeline && !reduceMotion) {
-    timeline.classList.add('is-drawing');
-    var tlTick = 0;
-    var tlUpdate = function () {
-      tlTick = 0;
-      var r = timeline.getBoundingClientRect();
-      var p = (window.innerHeight * 0.75 - r.top) / Math.max(r.height, 1);
-      timeline.style.setProperty('--p', Math.max(0, Math.min(1, p)).toFixed(3));
-    };
-    window.addEventListener('scroll', function () { if (!tlTick) tlTick = requestAnimationFrame(tlUpdate); }, { passive: true });
-    window.addEventListener('resize', tlUpdate);
-    tlUpdate();
   }
 
   /* ---------- Citations: copy a publication's BibTeX ---------- */
@@ -353,135 +252,4 @@
       legacy();
     }
   });
-
-  /* ---------- Figure reveals ----------
-     Each publication figure reveals itself in a way that matches its paper when it
-     scrolls into view (and again on hover):
-       pixel   (I-INR)      coarse to fine, like an INR fit at rising resolution
-       scan    (Descanning) a yellowed, noisy, blurred scan is restored to clean
-       sweep   (FCRN)       a detector sweeps across the frame
-       denoise (KMBE)       noise is removed step by step */
-  var BLOCKS = [32, 24, 16, 11, 8, 5, 3, 2];
-  var STEPS = 16;
-
-  function setupPixelThumb(img) {
-    var box = img.parentElement;
-    var mode = img.getAttribute('data-reveal') || 'pixel';
-    var canvas = document.createElement('canvas');
-    canvas.setAttribute('aria-hidden', 'true');
-    box.appendChild(canvas);
-    var ctx = canvas.getContext('2d');
-    var tiny = document.createElement('canvas');
-    var tctx = tiny.getContext('2d');
-    var hasFilter = typeof ctx.filter === 'string';
-    var timer = 0;
-    var paper = getComputedStyle(box).backgroundColor || '#faf6ee';
-
-    function size() {
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.max(1, Math.round(box.clientWidth * dpr));
-      canvas.height = Math.max(1, Math.round(box.clientHeight * dpr));
-    }
-
-    // the figure drawn with object-fit: contain on the paper panel
-    function drawFull(target, w, h, filter) {
-      var s = Math.min(w / img.naturalWidth, h / img.naturalHeight);
-      var dw = img.naturalWidth * s, dh = img.naturalHeight * s;
-      target.fillStyle = paper;
-      target.fillRect(0, 0, w, h);
-      if (filter && hasFilter) target.filter = filter;
-      target.globalCompositeOperation = 'multiply';
-      target.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
-      target.globalCompositeOperation = 'source-over';
-      if (hasFilter) target.filter = 'none';
-    }
-
-    function speckle(amount) {
-      var n = Math.round(canvas.width * canvas.height * 0.06 * amount);
-      for (var i = 0; i < n; i++) {
-        var v = Math.random() < 0.5 ? 40 : 235;
-        ctx.fillStyle = 'rgba(' + v + ',' + v + ',' + v + ',' + (0.35 + Math.random() * 0.4) + ')';
-        ctx.fillRect(Math.random() * canvas.width, Math.random() * canvas.height, 1.5, 1.5);
-      }
-    }
-
-    // p: 0 = fully degraded, 1 = clean
-    function draw(p) {
-      var W = canvas.width, H = canvas.height, q = 1 - p;
-      if (mode === 'pixel') {
-        var dpr = W / Math.max(box.clientWidth, 1);
-        var block = BLOCKS[Math.min(BLOCKS.length - 1, Math.floor(p * BLOCKS.length))];
-        var bsz = Math.max(1, Math.round(block * dpr));
-        var tw = Math.max(1, Math.ceil(W / bsz)), th = Math.max(1, Math.ceil(H / bsz));
-        tiny.width = tw; tiny.height = th;
-        drawFull(tctx, tw, th);
-        ctx.imageSmoothingEnabled = false;
-        ctx.drawImage(tiny, 0, 0, tw, th, 0, 0, tw * bsz, th * bsz);
-      } else if (mode === 'scan') {
-        drawFull(ctx, W, H, 'blur(' + (q * 2.5).toFixed(2) + 'px) sepia(' + (q * 0.9).toFixed(2) + ') contrast(' + (1 - q * 0.35).toFixed(2) + ')');
-        ctx.fillStyle = 'rgba(214, 186, 120,' + (q * 0.35).toFixed(3) + ')';   // paper yellowing
-        ctx.fillRect(0, 0, W, H);
-        speckle(q * 0.6);
-      } else if (mode === 'sweep') {
-        drawFull(ctx, W, H, 'grayscale(1) opacity(.35)');
-        var x = Math.round(W * p);
-        ctx.save();
-        ctx.beginPath(); ctx.rect(0, 0, x, H); ctx.clip();
-        drawFull(ctx, W, H);
-        ctx.restore();
-        if (p < 1) {
-          var accent = getComputedStyle(document.documentElement).getPropertyValue('--clr-accent').trim() || '#a1301f';
-          ctx.fillStyle = accent;
-          ctx.fillRect(x - 1, 0, 2, H);
-        }
-      } else {   // denoise
-        drawFull(ctx, W, H);
-        speckle(q * 1.4);
-      }
-    }
-
-    function play() {
-      window.clearTimeout(timer);
-      size();
-      canvas.classList.remove('is-done');
-      var i = 0;
-      (function step() {
-        if (i > STEPS) { canvas.classList.add('is-done'); return; }
-        var p = i / STEPS;
-        draw(1 - Math.pow(1 - p, 2));       // ease out
-        i++;
-        timer = window.setTimeout(step, 70);
-      })();
-    }
-
-    size();
-    draw(0);
-
-    if ('IntersectionObserver' in window) {
-      var obs = new IntersectionObserver(function (entries) {
-        if (entries[0].isIntersecting) {
-          obs.disconnect();
-          window.setTimeout(play, 250);
-        }
-      }, { threshold: 0.4 });
-      obs.observe(box);
-    } else {
-      play();
-    }
-
-    var card = box.closest('.pub-card');
-    if (card && window.matchMedia('(hover: hover)').matches) {
-      card.addEventListener('mouseenter', play);
-    }
-  }
-
-  if (!reduceMotion) {
-    document.querySelectorAll('img[data-pixel]').forEach(function (img) {
-      var start = function () {
-        if (img.naturalWidth) setupPixelThumb(img);
-      };
-      if (img.complete) start();
-      else img.addEventListener('load', start, { once: true });
-    });
-  }
 })();

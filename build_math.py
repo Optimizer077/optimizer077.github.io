@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """build_math.py - typeset the site's equations as MathML and fill in the BibTeX blocks (stdlib only).
 
-    python build_math.py          # regenerate assets/js/processes.js and the marked blocks in index.html
+    python build_math.py          # regenerate the marked blocks in index.html
     python build_math.py --check  # parse every equation and print sizes, change nothing
 
 Equations are written below in a small LaTeX subset and converted to MathML, which current browsers
 typeset natively (no KaTeX download, nothing to load). Outputs:
 
-  * assets/js/processes.js   window.PROCESSES = [{id, cap, eq, eqHero}]  (portrait caption + formula)
   * index.html               the text between <!--math:KEY--> and <!--/math:KEY-->  (publication equations)
                              and between <!--cite:KEY--> and <!--/cite:KEY-->  (the BibTeX "Cite" panel)
 
@@ -16,7 +15,6 @@ Supported TeX: letters, digits, + - = < > , ; : ( ) [ ] | ! . ' ^ _  \\frac \\tf
 \\lVert \\rVert \\lvert \\rvert \\dot \\ddot \\bar \\hat \\tilde \\vec, Greek letters, common symbols and spaces.
 """
 import html
-import json
 import os
 import re
 import sys
@@ -330,72 +328,6 @@ def mathml(tex, label=None):
 # ----------------------------------------------------------------------------------------------
 # 2. Equation sources
 # ----------------------------------------------------------------------------------------------
-# (id, portrait caption, [formula, ...], optional portrait-only formulas). The id is the process name used by
-# bg-scenes.js and hero-effects.js. Formulas are checked against what the shader / effect actually does.
-PROCESSES = [
-    ('diffusion', 'Diffusion: noised, then denoised back',
-     [r'\mathbf{x}_t=\sqrt{\bar\alpha_t}\,\mathbf{x}_0+\sqrt{1-\bar\alpha_t}\,\varepsilon'], None),
-    ('flow', 'Carried along a swirling flow, then back',
-     [r'\dot{\mathbf{x}}=\left(\partial_y\psi,\;-\partial_x\psi\right)'], None),
-    ('heat', 'The heat equation run on the photo, then played in reverse',
-     [r'\partial_t u=\alpha\,\nabla^{2}u'], None),
-    ('lorenz', 'Pulled onto the Lorenz attractor and back',
-     [r'\dot x=\sigma(y-x)', r'\dot y=x(\rho-z)-y', r'\dot z=xy-\beta z'], None),
-    ('flowmatch', 'Flow matching: straight paths to noise and back',
-     [r'\mathbf{x}_t=(1-t)\,\varepsilon+t\,\mathbf{x}_1', r'v_t=\mathbf{x}_1-\varepsilon'], None),
-    ('langevin', 'Rolling downhill into a loss landscape, then back',
-     [r'd\mathbf{x}=-\nabla U(\mathbf{x})\,dt+\sqrt{2T}\,d\mathbf{W}_t'], None),
-    ('wave', 'Ripples from the wave equation',
-     [r'\partial_t^{2}u=c^{2}\nabla^{2}u'], None),
-    ('vortex', 'Twisted by a vortex, then unwound',
-     [r'\mathbf{u}(\mathbf{x})=\sum_i\frac{\Gamma_i}{2\pi}\,\frac{\hat{z}\times(\mathbf{x}-\mathbf{x}_i)}{\lvert\mathbf{x}-\mathbf{x}_i\rvert^{2}}'], None),
-    ('gravity', 'Bent by a point mass into an Einstein ring',
-     [r'\ddot{\mathbf{r}}=-\frac{GM}{\lvert\mathbf{r}\rvert^{3}}\,\mathbf{r}'],
-     [r'\theta_\pm=\tfrac12\left(\beta\pm\sqrt{\beta^{2}+4\theta_E^{2}}\right)']),
-    ('kmeans', 'Colours sorted into six clusters (k-means)',
-     [r'\min_{\mu}\sum_i\min_j\lVert x_i-\mu_j\rVert^{2}'], None),
-    ('rossler', 'Wound onto the Rössler attractor, then back',
-     [r'\dot x=-y-z', r'\dot y=x+ay', r'\dot z=b+z(x-c)'], None),
-    ('clifford', 'Folded by the Clifford map, then back',
-     [r'x_{n+1}=\sin(ay_n)+c\cos(ax_n)', r'y_{n+1}=\sin(bx_n)+d\cos(by_n)'], None),
-    ('doublependulum', 'Swung by a double pendulum: the butterfly effect',
-     [r'L=T-V', r'\frac{d}{dt}\frac{\partial L}{\partial\dot\theta_i}-\frac{\partial L}{\partial\theta_i}=0,\quad i=1,2'], None),
-    ('doublegyre', 'Stirred by a double-gyre flow, then back',
-     [r'\psi=A\sin\left(\pi f(x,t)\right)\sin(\pi y)', r'\mathbf{u}=\left(-\partial_y\psi,\;\partial_x\psi\right)'], None),
-    ('vanderpol', 'Spiralling onto a Van der Pol limit cycle',
-     [r'\ddot x-\mu(1-x^{2})\dot x+x=0'], None),
-    ('chaosgame', 'Chaos game: halfway jumps build a Sierpiński triangle',
-     [r'\mathbf{x}_{n+1}=\tfrac12\left(\mathbf{x}_n+\mathbf{v}_{k_n}\right),\quad k_n\in\{1,2,3\}'], None),
-    ('levy', 'Lévy flights: many short hops, a few huge ones',
-     [r'P(\ell)\sim\ell^{-1-\alpha},\quad 0<\alpha<2'], None),
-    ('mcmc', 'Metropolis walkers settle into a banana-shaped density',
-     [r"a(x\to x')=\min\left(1,\frac{\pi(x')}{\pi(x)}\right)"], None),
-    ('kuramoto', 'Kuramoto: oscillators fall into step',
-     [r'\dot\theta_i=\omega_i+\frac{K}{N}\sum_{j=1}^{N}\sin(\theta_j-\theta_i)'], None),
-    ('chladni', 'Chladni figure: sand gathers on the nodal lines',
-     [r'\cos(n\pi x)\cos(m\pi y)-\cos(m\pi x)\cos(n\pi y)=0'], None),
-    ('doubleslit', 'Double slit: pixels land in interference fringes',
-     [r'I(x)\propto\cos^{2}\left(\frac{\pi d x}{\lambda L}\right)\operatorname{sinc}^{2}\left(\frac{\pi a x}{\lambda L}\right)'], None),
-    ('cyclotron', 'Cyclotron motion with an E×B drift',
-     [r'm\dot{\mathbf{v}}=q\left(\mathbf{E}+\mathbf{v}\times\mathbf{B}\right)', r'\mathbf{v}_d=\frac{\mathbf{E}\times\mathbf{B}}{B^{2}}'], None),
-    ('phyllotaxis', 'Phyllotaxis: seeds placed at the golden angle',
-     [r'r_n=c\sqrt{n}', r'\theta_n\approx n\cdot137.5^{\circ}'], None),
-    ('lissajous', 'A Lissajous curve traced by the pixels',
-     [r'x=A\sin(at+\delta)', r'y=B\sin(bt)'], None),
-    ('montecarlo', 'Monte Carlo darts estimate π',
-     [r'\pi\approx4\,\frac{N_{\mathrm{in}}}{N}'], None),
-    ('galaxy', 'Differential rotation winds up a spiral galaxy',
-     [r'\theta(r,t)=\theta_0+\Omega(r)\,t', r'\Omega\propto\frac{1}{r}'], None),
-    ('transport', 'Optimal transport: pixels re-sorted by brightness',
-     [r'\min_{T}\int\lVert x-T(x)\rVert^{2}\,d\mu(x)', r'T_{\#}\mu=\nu'], None),
-    ('bridge', 'Brownian bridge: random paths pinned at both ends',
-     [r'B(s)=\sum_{k\ge1}\xi_k\,\frac{\sqrt{2}\,\sin(k\pi s)}{k\pi}'], None),
-    ('fountain', 'A ballistic fountain: parabolas under gravity',
-     [r'\mathbf{r}(t)=\mathbf{r}_0+\mathbf{v}_0t+\tfrac12\mathbf{g}t^{2}'], None),
-    ('cosmicweb', "Zel'dovich approximation: the cosmic web forms",
-     [r'\mathbf{x}(t)=\mathbf{q}-D(t)\,\nabla\Phi_0(\mathbf{q})'], None),
-]
-
 # Publication equations: (label, [TeX parts], spoken form for screen readers). Parts are separate <math> elements
 # so a long equation can wrap onto a second line on a phone instead of overflowing.
 PUBLICATIONS = {
@@ -512,20 +444,6 @@ BIBTEX = {
 # ----------------------------------------------------------------------------------------------
 # 3. Outputs
 # ----------------------------------------------------------------------------------------------
-def parts(formulas):
-    return ''.join(f'<span class="eq-part">{mathml(t)}</span>' for t in formulas)
-
-
-def build_processes_js():
-    rows = [{'id': pid, 'cap': cap, 'eq': parts(eq), 'eqHero': parts(eq_hero) if eq_hero else ''}
-            for pid, cap, eq, eq_hero in PROCESSES]
-    head = ('/* Generated by build_math.py from LaTeX sources; edit that file, not this one.\n'
-            '   Each process: portrait caption (cap) and its formula as MathML (eq; eqHero when the portrait\n'
-            '   effect shows a different formula than the background). */\n')
-    body = 'window.PROCESSES = [\n' + ',\n'.join('  ' + json.dumps(r, ensure_ascii=False) for r in rows) + '\n];\n'
-    return head + body
-
-
 def pub_block(key):
     out = []
     for label, tex_parts, spoken in PUBLICATIONS[key]:
@@ -579,15 +497,11 @@ def update_html(path):
 
 def main():
     check = '--check' in sys.argv
-    js = build_processes_js()
     total = sum(len(pub_block(k)) for k in PUBLICATIONS)
-    print(f'{len(PROCESSES)} processes, {len(PUBLICATIONS)} equation blocks, {len(BIBTEX)} BibTeX entries; '
-          f'processes.js {len(js) / 1024:.1f} KB; publication MathML {total / 1024:.1f} KB')
+    print(f'{len(PUBLICATIONS)} equation blocks, {len(BIBTEX)} BibTeX entries; '
+          f'publication MathML {total / 1024:.1f} KB')
     if check:
         return
-    with open(os.path.join(REPO, 'assets', 'js', 'processes.js'), 'w', encoding='utf-8', newline='\n') as f:
-        f.write(js)
-    print('wrote assets/js/processes.js')
     print(update_html(os.path.join(REPO, 'index.html')), 'blocks updated in index.html')
 
 
