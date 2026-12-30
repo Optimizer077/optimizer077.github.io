@@ -18,6 +18,10 @@ window.ALI_FACTS = [
           'Due Dilly (acquired by Beckett Media); Ph.D. student in the MLVC Lab at Kyung Hee University, South Korea, ' +
           'from 2022.' },
 
+  { title: 'Where Ali has worked', section: 'experience',
+    text: 'Where Ali Haider has worked, his jobs and companies: ML Design Engineer at Jano Life (July 2025 to October 2026); ' +
+          'Computer Vision Engineer at Alt Vault, at Beckett Media (2021 to 2022) and at the startup Due Dilly (2020 to 2021).' },
+
   { title: 'Why Korea appears on this site', section: 'about', needs: 'korea|korean|seoul|why|nationalit|origin|pakistan|citizen',
     text: 'The site mentions Korea because Ali studies there: Kyung Hee University, a patent with the Korean Intellectual ' +
           'Property Office, a paper at a Korean conference (KMBE) and ICML 2026 in Seoul. That describes where he studies ' +

@@ -23,6 +23,7 @@
     { id: 'side-projects', label: 'Side projects', items: '.repo-card',                                  also: 'project github code tool open source' },
     { id: 'publications',  label: 'Publications',  items: '.pub-card',                                   also: 'paper published publication article journal conference' },
     { id: 'patents',       label: 'Patents',       items: '.pub-card',                                   also: 'patent invention intellectual property' },
+    { id: 'experience',    label: 'Experience',    items: '.project-item',                               also: 'experience work job career employer company startup industry engineer' },
     { id: 'projects',      label: 'Projects',      items: '.project-feature, .project-item',             also: 'project work research industry collaboration' },
     { id: 'honors',        label: 'Honors',        items: '.facts-grid .card',                           also: 'honors' },
     { id: 'off-the-clock', label: 'Off the clock', items: '.clock-note',                                 also: 'hobby free time travel' }

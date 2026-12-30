@@ -8,7 +8,7 @@ A lightweight static academic website. Pure **HTML + CSS + vanilla JS** — no b
 
 | File | Purpose |
 |---|---|
-| `index.html` | Home page — bio, research interests, news, publications, projects, honors |
+| `index.html` | Home page — bio, research interests, news, publications, experience, projects, honors |
 | `reading.html` | Paper reading list, auto-populated from Zotero CSV exports |
 | `seminar.html` | Lab seminar slide decks (Google Slides embeds) |
 
@@ -115,7 +115,7 @@ size. The first click loads three files listed in its `data-scripts` attribute (
 `gemma-chat.js`; `stamp_assets.py` fingerprints them like the other assets) and opens a panel to the left of the tab.
 
 **Instant answers need no download.** `gemma-rag.js` reads the homepage's text (About, news, learning, side projects,
-publications with their equations and captions, patents, projects, honors) plus `ali-facts.js`, splits it into passages
+publications with their equations and captions, patents, experience, projects, honors) plus `ali-facts.js`, splits it into passages
 of at most 520 characters and ranks them for a question with BM25 (light stemming, stop words, a few intent
 expansions such as "from" → nationality, "paper" → publications). Without the model, the panel shows the best passages
 and a "From:" row of links. On the homepage the passages come from the live DOM and a link scrolls to the passage and
